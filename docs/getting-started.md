@@ -5,10 +5,12 @@ Getting started
 Installation
 ------------
 
-The loam package is available on PyPI, you can install it with pip:
+The loam package is available on [PyPI](https://pypi.org/project/loam/). You
+can install it with most Python package managers. For example, to add it to
+your project with [uv](https://docs.astral.sh/uv/):
 
 ```sh title="shell"
-python3 -m pip install -U loam
+uv add loam
 ```
 
 
