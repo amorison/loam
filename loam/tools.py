@@ -37,7 +37,7 @@ def path_entry(
         doc=doc,
         # TYPE SAFETY: Path behaves as needed
         from_toml=Path,  # type: ignore
-        to_toml=str,
+        to_toml=lambda path: str(path),
         in_file=in_file,
         in_cli=in_cli,
         cli_short=cli_short,

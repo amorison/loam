@@ -153,7 +153,7 @@ class Section:
         return get_type_hints(cls)
 
     def __post_init__(self) -> None:
-        self._loam_meta: dict[str, Meta[object]] = {}  # type: ignore
+        self._loam_meta: dict[str, Meta[object]] = {}
         thints = self._type_hints()
         for fld in fields(self):
             meta = fld.metadata.get("loam_entry", Entry())
@@ -184,7 +184,7 @@ class Section:
             value = meta.entry.from_toml(value_to_cast)
         elif not isinstance(value_to_cast, meta.type_hint):
             try:
-                value = meta.type_hint(value_to_cast)  # type: ignore
+                value = meta.type_hint(value_to_cast)
             except Exception as err:
                 raise TypeError(
                     f"Couldn't cast {value_to_cast!r} to a {meta.type_hint}, "

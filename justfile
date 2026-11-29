@@ -13,7 +13,7 @@ format:
 
 # check static typing annotations
 typecheck:
-    uv run -- mypy loam/ tests/
+    uv run -- ty check
 
 # run test suite
 test:
