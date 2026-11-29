@@ -56,3 +56,19 @@ conf = Config.default_()
 assert conf.section_a.option_a == "foo"
 conf.section_b.option_d = 3
 ```
+
+Warnings with `RUF009`
+----------------------
+
+If you use [the ruff linter](https://docs.astral.sh/ruff/), you will get
+[`RUF009`
+warnings](https://docs.astral.sh/ruff/rules/function-call-in-dataclass-default-argument/)
+related to function calls used for default values of dataclass fields. loam
+calls `field()` in the background, so this warning is a false positive as long
+as you use `val_factory` when building mutable default values via
+[entry][loam.base.entry]. You can disable this diagnostics where you declare
+the configuration dataclasses with
+
+```py
+# ruff: noqa: RUF009
+```
