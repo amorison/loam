@@ -45,7 +45,7 @@ class SectionContext:
         options: mapping between option names and their values in the context.
     """
 
-    def __init__(self, section: Section, options: Mapping[str, object]):
+    def __init__(self, section: Section, options: Mapping[str, object]) -> None:
         self._section: Section = section
         self._options: Mapping[str, object] = options
         self._old_values: dict[str, object] = {}

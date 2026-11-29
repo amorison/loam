@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 
 class MyMut:
-    def __init__(self, inner_list: list[float]):
+    def __init__(self, inner_list: list[float]) -> None:
         assert isinstance(inner_list, list)
         self.inner_list: list[float] = inner_list
 

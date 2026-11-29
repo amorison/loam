@@ -42,6 +42,7 @@ dev = [
 module-root = ""
 
 [tool.ruff.lint]
+extend-select = ["ANN", "PYI"]
 ignore = ["RUF009"]
 
 [tool.pytest.ini_options]

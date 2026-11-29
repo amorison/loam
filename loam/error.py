@@ -19,6 +19,6 @@ class SubcmdError(LoamError):
         option: invalid subcommand name.
     """
 
-    def __init__(self, option: str):
+    def __init__(self, option: str) -> None:
         self.option: str = option
         super().__init__(f"invalid subcommand name: {option}")

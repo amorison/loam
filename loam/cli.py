@@ -52,7 +52,7 @@ class Subcmd:
         defaults: default value of options associated to the subcommand.
     """
 
-    def __init__(self, help_msg: str, *sections: str, **defaults: object):
+    def __init__(self, help_msg: str, *sections: str, **defaults: object) -> None:
         self.help: str = help_msg
         self.sections: tuple[str, ...] = sections
         self.defaults: dict[str, object] = defaults
@@ -80,7 +80,7 @@ class CLIManager:
         common_: Subcmd | None = None,
         bare_: Subcmd | None = None,
         **subcmds: Subcmd,
-    ):
+    ) -> None:
         self._conf: ConfigBase = config_
         self._subcmds: dict[str, Subcmd] = {}
         for sub_name, sub_meta in subcmds.items():
