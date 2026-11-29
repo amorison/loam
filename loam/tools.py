@@ -61,7 +61,7 @@ def switch_opt(default: bool, shortname: str | None, doc: str) -> bool:
         val=default,
         doc=doc,
         cli_short=shortname,
-        cli_kwargs=dict(action=_internal.Switch),
+        cli_kwargs={"action": _internal.Switch},
         cli_zsh_comprule=None,
     ).field()
 
@@ -84,6 +84,6 @@ def command_flag(doc: str, shortname: str | None = None) -> bool:
         doc=doc,
         in_file=False,
         cli_short=shortname,
-        cli_kwargs=dict(action="store_true"),
+        cli_kwargs={"action": "store_true"},
         cli_zsh_comprule=None,
     ).field()

@@ -24,12 +24,14 @@ from typing import Optional
 
 from loam.base import entry, Section, ConfigBase
 
+
 # Dataclasses define the options and their default values.
 @dataclass
 class SectionA(Section):
     option_a: str = "foo"
     option_b: int = 42
     option_c: str = "bar"
+
 
 # You can attach metadata to each option, such as an explanation
 @dataclass
@@ -38,11 +40,13 @@ class SectionB(Section):
     # you can have the same option name living in two different sections
     option_a: float = entry(val=3.14159, doc="some float")
 
+
 # A ConfigBase dataclass groups the sections
 @dataclass
 class Config(ConfigBase):
     section_a: SectionA
     section_b: SectionB
+
 
 conf = Config.default_()
 

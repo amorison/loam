@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any, Callable, Generic, TypeVar
+from typing import Any, TypeVar
 
 from .base import Entry
 
@@ -12,7 +13,7 @@ U = TypeVar("U")
 
 
 @dataclass(frozen=True)
-class TupleEntry(Generic[T]):
+class TupleEntry[T]:
     """Represent a `tuple[T, ...]` entry.
 
     It is able to:
@@ -95,7 +96,7 @@ class TupleEntry(Generic[T]):
 
 
 @dataclass
-class MaybeEntry(Generic[T]):
+class MaybeEntry[T]:
     """Represent an `Optional[T]` entry."""
 
     inner_from_toml: Callable[[Any], T]

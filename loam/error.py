@@ -4,13 +4,9 @@
 class LoamError(Exception):
     """Base class for exceptions raised by loam."""
 
-    pass
-
 
 class LoamWarning(UserWarning):
     """Warning category for warnings issued by loam."""
-
-    pass
 
 
 class SubcmdError(LoamError):

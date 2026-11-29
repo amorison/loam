@@ -150,9 +150,7 @@ class CLIManager:
                     cmd_dict[opt] = sct
                 else:
                     warnings.warn(
-                        "Command <{0}>: {1}.{2} shadowed by {3}.{2}".format(
-                            cmd_name, sct, opt, cmd_dict[opt]
-                        ),
+                        f"Command <{cmd_name}>: {sct}.{opt} shadowed by {cmd_dict[opt]}.{opt}",
                         error.LoamWarning,
                         stacklevel=4,
                     )

@@ -19,10 +19,10 @@ def test_slice_or_int_parser() -> None:
 
 
 def test_strict_slice_parser() -> None:
-    with pytest.raises(ValueError):
+    with pytest.raises(TypeError):
         parsers.strict_slice_parser(28)
     assert parsers.strict_slice_parser(slice(2, 28, 5)) == slice(2, 28, 5)
-    with pytest.raises(ValueError):
+    with pytest.raises(TypeError):
         parsers.strict_slice_parser("42")
     assert parsers.strict_slice_parser(":3") == slice(3)
     assert parsers.strict_slice_parser("1:3") == slice(1, 3)

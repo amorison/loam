@@ -16,7 +16,7 @@ def strict_slice_parser(arg: object) -> slice:
     """
     soi = slice_or_int_parser(arg)
     if isinstance(soi, int):
-        raise ValueError(f"{arg} is an invalid slice")
+        raise TypeError(f"{arg} is an invalid slice")
     return soi
 
 

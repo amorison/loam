@@ -3,15 +3,14 @@
 from __future__ import annotations
 
 import tomllib
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from contextlib import AbstractContextManager
 from dataclasses import Field, dataclass, field, fields
 from os import PathLike
 from pathlib import Path
 from typing import (
     Any,
-    Callable,
-    Generic,
+    Self,
     TypeVar,
     get_type_hints,
 )
@@ -24,7 +23,7 @@ T = TypeVar("T")
 
 
 @dataclass(frozen=True)
-class Entry(Generic[T]):
+class Entry[T]:
     """Metadata of configuration options.
 
     Attributes:
@@ -80,7 +79,7 @@ class Entry(Generic[T]):
             )
 
         if self.val is not None:
-            return field(default=self.val, metadata=dict(loam_entry=self))
+            return field(default=self.val, metadata={"loam_entry": self})
         if self.val_factory is not None:
             func = self.val_factory
         else:
@@ -91,10 +90,10 @@ class Entry(Generic[T]):
                 # TYPE SAFETY: previous checks ensure this is valid
                 return self.from_toml(self.val_toml)  # type: ignore
 
-        return field(default_factory=func, metadata=dict(loam_entry=self))
+        return field(default_factory=func, metadata={"loam_entry": self})
 
 
-def entry(
+def entry[T](
     val: T | None = None,
     val_toml: str | None = None,
     val_factory: Callable[[], T] | None = None,
@@ -126,7 +125,7 @@ def entry(
 
 
 @dataclass(frozen=True)
-class Meta(Generic[T]):
+class Meta[T]:
     """Group several metadata of configuration entry.
 
     Attributes:
@@ -186,11 +185,11 @@ class Section:
         elif not isinstance(value_to_cast, meta.type_hint):
             try:
                 value = meta.type_hint(value_to_cast)  # type: ignore
-            except Exception:
+            except Exception as err:
                 raise TypeError(
                     f"Couldn't cast {value_to_cast!r} to a {meta.type_hint}, "
                     + f"you might need to specify `from_toml` for {field_name}."
-                )
+                ) from err
         else:
             value = value_to_cast
         setattr(self, field_name, value)
@@ -220,7 +219,7 @@ class ConfigBase:
         return get_type_hints(cls)
 
     @classmethod
-    def default_(cls: type[TConfig]) -> TConfig:
+    def default_(cls) -> Self:
         """Create a configuration with default values."""
         thints = cls._type_hints()
         sections = {}
