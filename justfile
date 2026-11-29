@@ -19,9 +19,9 @@ typecheck:
 test:
     uv run -- pytest --cov=./loam --cov-report term-missing
 
-# invoke mkdocs with appropriate dependencies
+# invoke zensical with appropriate dependencies
 mkdocs *FLAGS:
-    uv run --with-requirements=docs/requirements.txt -- mkdocs {{FLAGS}}
+    uv run --group=doc -- zensical {{FLAGS}}
 
 # prepare a new release
 release version:

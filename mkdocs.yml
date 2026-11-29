@@ -20,9 +20,6 @@ watch:
 plugins:
   - search
   - include-markdown
-  - gen-files:
-      scripts:
-        - scripts/gen_ref_pages.py
   - literate-nav:
       nav_file: SUMMARY.md
   - mkdocstrings:
@@ -33,6 +30,10 @@ plugins:
             show_source: false
             show_signature_annotations: true
             separate_signature: true
+  - api-autonav:
+      modules: ["loam"]
+      nav_section_title: "API Reference"
+      api_root_uri: "reference"
 
 markdown_extensions:
   - pymdownx.highlight:
