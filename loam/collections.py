@@ -4,12 +4,9 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any, TypeVar
+from typing import Any
 
 from .base import Entry
-
-T = TypeVar("T")
-U = TypeVar("U")
 
 
 @dataclass(frozen=True)
@@ -37,7 +34,7 @@ class TupleEntry[T]:
     str_sep: str | None = ","
 
     @staticmethod
-    def wrapping(
+    def wrapping[U](
         tuple_entry: TupleEntry[U], str_sep: str | None
     ) -> TupleEntry[tuple[U, ...]]:
         """Produce a tuple entry wrapping another one.

@@ -11,15 +11,12 @@ from pathlib import Path
 from typing import (
     Any,
     Self,
-    TypeVar,
     get_type_hints,
 )
 
 import tomli_w
 
 from . import _internal
-
-T = TypeVar("T")
 
 
 @dataclass(frozen=True)
@@ -205,9 +202,6 @@ class Section:
         """Update options from a mapping, casting values as needed."""
         for opt, val in options.items():
             self.cast_and_set_(opt, val)
-
-
-TConfig = TypeVar("TConfig", bound="ConfigBase")
 
 
 @dataclass
