@@ -52,7 +52,11 @@ class SectionContext:
 
     def __enter__(self) -> None:
         self._old_values = {opt: getattr(self._section, opt) for opt in self._options}
-        self._section.update_from_dict_(self._options)
+        try:
+            self._section.update_from_dict_(self._options)
+        except Exception:
+            self._restore()
+            raise
 
     def _restore(self) -> None:
         for opt, value in self._old_values.items():

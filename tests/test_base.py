@@ -77,6 +77,13 @@ def test_context_mut_object() -> None:
     assert section.some_mut.inner_list == [4.5, 3.8]
 
 
+def test_context_entry_fails(section_a: SectionA) -> None:
+    with pytest.raises(TypeError), section_a.context_(some_str="bar", some_n="invalid"):
+        pass
+    assert section_a.some_str == "foo"
+    assert section_a.some_n == 42
+
+
 def test_cast_mutable_protected() -> None:
     @dataclass
     class MySection(Section):
