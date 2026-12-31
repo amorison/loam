@@ -177,18 +177,19 @@ class Section:
         the option value with the correct type instead of calling this method.
         """
         meta = self._loam_meta[field_name]
-        if meta.entry.from_toml is not None:
-            value = meta.entry.from_toml(value_to_cast)
-        elif not isinstance(value_to_cast, meta.type_hint):
-            try:
-                value = meta.type_hint(value_to_cast)
-            except Exception as err:
-                raise TypeError(
-                    f"Couldn't cast {value_to_cast!r} to a {meta.type_hint}, "
-                    + f"you might need to specify `from_toml` for {field_name}."
-                ) from err
-        else:
+        if meta.type_hint is not object and isinstance(value_to_cast, meta.type_hint):
             value = value_to_cast
+        else:
+            if meta.entry.from_toml is not None:
+                value = meta.entry.from_toml(value_to_cast)
+            elif not isinstance(value_to_cast, meta.type_hint):
+                try:
+                    value = meta.type_hint(value_to_cast)
+                except Exception as err:
+                    raise TypeError(
+                        f"Couldn't cast {value_to_cast!r} to a {meta.type_hint}, "
+                        + f"you might need to specify `from_toml` for {field_name}."
+                    ) from err
         setattr(self, field_name, value)
 
     def context_(self, **options: object) -> AbstractContextManager[None]:

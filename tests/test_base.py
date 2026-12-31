@@ -62,6 +62,28 @@ def test_context_cast(section_b: SectionB) -> None:
     assert section_b.some_path == Path()
 
 
+def test_context_mut_object() -> None:
+    @dataclass
+    class MySection(Section):
+        some_mut: MyMut = entry(val_toml="4.5,3.8", from_toml=MyMut.from_toml)
+
+    section = MySection()
+    with section.context_(some_mut="1,2"):
+        assert section.some_mut.inner_list == [1.0, 2.0]
+    assert section.some_mut.inner_list == [4.5, 3.8]
+
+    with section.context_(some_mut=MyMut([5.6, 7.8])):
+        assert section.some_mut.inner_list == [5.6, 7.8]
+    assert section.some_mut.inner_list == [4.5, 3.8]
+
+
+def test_context_entry_fails(section_a: SectionA) -> None:
+    with pytest.raises(TypeError), section_a.context_(some_str="bar", some_n="invalid"):
+        pass
+    assert section_a.some_str == "foo"
+    assert section_a.some_n == 42
+
+
 def test_cast_mutable_protected() -> None:
     @dataclass
     class MySection(Section):
