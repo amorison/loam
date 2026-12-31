@@ -54,8 +54,12 @@ class SectionContext:
         self._old_values = {opt: getattr(self._section, opt) for opt in self._options}
         self._section.update_from_dict_(self._options)
 
+    def _restore(self) -> None:
+        for opt, value in self._old_values.items():
+            setattr(self._section, opt, value)
+
     def __exit__(self, e_type: type[BaseException] | None, *_: object) -> bool:
-        self._section.update_from_dict_(self._old_values)
+        self._restore()
         return e_type is None
 
 
